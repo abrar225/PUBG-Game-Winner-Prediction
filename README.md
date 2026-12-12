@@ -1,3 +1,7 @@
+<img src=".github/project-cover.svg" width="100%" alt="Match Placement · Estimate PUBG placement from match statistics.">
+
+[Analysis notebook](PUBG%20Game%20Winner%20Prediction.ipynb)
+
 # PUBG match placement prediction
 
 [Read the analysis notebook](PUBG%20Game%20Winner%20Prediction.ipynb)
