@@ -1,28 +1,13 @@
-# PUBG-Game-Winner-Prediction
-<!-- [2024-09-23T09:40:37] docs(readme): update project documentation and overview -->
-<!-- [2025-01-12T17:29:09] docs(readme): update project documentation and overview -->
-<!-- [2025-03-18T21:59:23] docs(readme): update project documentation and overview -->
-<!-- [2025-03-23T09:51:07] style: improve formatting and badge alignment -->
-<!-- [2025-03-28T13:53:49] style: improve formatting and badge alignment -->
-<!-- [2025-05-12T14:10:02] docs(readme): update project documentation and overview -->
-<!-- [2025-05-22T13:51:57] style: improve formatting and badge alignment -->
-<!-- [2025-07-30T09:50:11] style: improve formatting and badge alignment -->
-<!-- [2025-08-05T19:39:26] style: improve formatting and badge alignment -->
-<!-- [2025-08-15T10:33:42] docs(readme): update project documentation and overview -->
-<!-- [2025-09-16T22:13:42] docs(readme): update project documentation and overview -->
-<!-- [2025-10-30T17:09:14] docs(readme): update project documentation and overview -->
-<!-- [2025-12-11T14:16:18] docs(readme): update project documentation and overview -->
-<!-- [2026-01-07T20:19:50] style: improve formatting and badge alignment -->
-<!-- [2026-01-29T11:44:07] docs(readme): update project documentation and overview -->
-<!-- [2026-01-29T20:38:21] style: improve formatting and badge alignment -->
-<!-- [2026-03-07T21:44:46] style: improve formatting and badge alignment -->
-<!-- [2026-04-01T19:08:33] style: improve formatting and badge alignment -->
-<!-- [2026-04-03T15:55:55] docs(readme): update project documentation and overview -->
-<!-- [2026-04-30T20:02:23] style: improve formatting and badge alignment -->
-<!-- [2026-05-13T19:33:40] style: improve formatting and badge alignment -->
-<!-- [2026-05-14T20:02:46] style: improve formatting and badge alignment -->
-<!-- [2026-05-29T15:03:01] docs(readme): update project documentation and overview -->
-<!-- [2026-05-29T22:13:31] style: improve formatting and badge alignment -->
-<!-- [2026-06-20T11:33:36] style: improve formatting and badge alignment -->
-<!-- [2026-07-30T14:14:47] docs(readme): update project documentation and overview -->
-<!-- [2026-07-31T21:07:46] style: improve formatting and badge alignment -->
+# PUBG match placement prediction
+
+[Read the analysis notebook](PUBG%20Game%20Winner%20Prediction.ipynb)
+
+This regression study estimates a player’s final placement percentile from match statistics. It compares linear regression with a random forest and examines features such as distance travelled and boosts used.
+
+## Reproduce the analysis
+
+1. Place the match dataset in the repository root as `pubg.csv`. The CSV is external and must include the target column `winPlacePerc`.
+2. Open the notebook in Jupyter and check the imports in the setup cells.
+3. Run the cells in order, starting with data loading and cleaning. Check available memory before loading the full CSV.
+
+Read the model scores as regression metrics. They do not measure the percentage of matches where the model picked the winner.
