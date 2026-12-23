@@ -1,17 +1,36 @@
-<img src=".github/project-cover.svg" width="100%" alt="Match Placement · Estimate PUBG placement from match statistics.">
+<img src=".github/project-cover.svg" width="100%" alt="Match Placement, with the safe circle closing on a map of players">
 
-[Analysis notebook](PUBG%20Game%20Winner%20Prediction.ipynb)
+# PUBG Match Placement
 
-# PUBG match placement prediction
+How much do a player's match statistics say about where they finish? This notebook trains two models to predict `winPlacePerc`, a placement score from 0 (last) to 1 (first).
 
-[Read the analysis notebook](PUBG%20Game%20Winner%20Prediction.ipynb)
+[Open the notebook](PUBG%20Game%20Winner%20Prediction.ipynb)
 
-This regression study estimates a player’s final placement percentile from match statistics. It compares linear regression with a random forest and examines features such as distance travelled and boosts used.
+## Results
 
-## Reproduce the analysis
+| Model | R² on the test set |
+|---|---|
+| Linear regression | 0.8305 |
+| **Random forest, 50 trees** | **0.9133** |
 
-1. Place the match dataset in the repository root as `pubg.csv`. The CSV is external and must include the target column `winPlacePerc`.
-2. Open the notebook in Jupyter and check the imports in the setup cells.
-3. Run the cells in order, starting with data loading and cleaning. Check available memory before loading the full CSV.
+R² says how much of the variation in placement the model explains. It is not the share of winners it picked.
 
-Read the model scores as regression metrics. They do not measure the percentage of matches where the model picked the winner.
+The strongest signals were **distance walked**, **boosts used** and **weapons picked up**. Players who keep moving and stay healed tend to last longer.
+
+## How it was done
+
+1. Loaded about 4.5 million rows, then removed the ID columns and one row with no result.
+2. Took a sample of 100,000 rows to keep memory use down.
+3. Split it 80/20 into training and test data, and scaled the features.
+4. Trained both models on the same split and compared them.
+
+## Run it
+
+```bash
+git clone https://github.com/abrar225/PUBG-Game-Winner-Prediction.git
+cd PUBG-Game-Winner-Prediction
+pip install jupyter pandas matplotlib seaborn scikit-learn
+jupyter notebook
+```
+
+The data isn't included. Save the match data as `pubg.csv` in this folder. It must have a `winPlacePerc` column, as in Kaggle's [PUBG Finish Placement Prediction](https://www.kaggle.com/c/pubg-finish-placement-prediction) competition.
